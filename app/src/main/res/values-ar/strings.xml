@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PowerLock – حماية الطاقة</string>
+    <string name="app_brand_title">PowerLock</string>
+    <string name="app_brand_subtitle">حماية الطاقة والجهاز</string>
+
+    <!-- التنقل -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_events">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_permissions">الصلاحيات</string>
+
+    <!-- مدير الجهاز -->
+    <string name="device_admin_label">حارس أمان PowerLock</string>
+    <string name="device_admin_description">يسمح لتطبيق PowerLock بقفل الجهاز فوراً عند الطلب أو بعد محاولات تحقق فاشلة متكررة، وتسجيل محاولات فك القفل الفاشلة عبر واجهات Android الرسمية.</string>
+    <string name="device_admin_prompt_explanation">فعّل PowerLock كمدير للجهاز لدعم القفل الفوري للطوارئ وتنبيهات محاولات فتح القفل الفاشلة.</string>
+    <string name="device_admin_disable_warning">تحذير: إلغاء صلاحية مدير الجهاز لتطبيق PowerLock يعطّل القفل الفوري ومراقبة محاولات الفتح الفاشلة. تم تسجيل هذه المحاولة.</string>
+
+    <!-- الإشعارات -->
+    <string name="notif_channel_service_name">خدمة حماية PowerLock</string>
+    <string name="notif_channel_service_desc">إشعار دائم يعرض حالة المراقبة أثناء تفعيل وضع الحماية.</string>
+    <string name="notif_channel_alerts_name">تنبيهات أمان PowerLock</string>
+    <string name="notif_channel_alerts_desc">تنبيهات عالية الأولوية عند تعطيل الحماية أو رصد محاولات وصول غير مصرح بها أو تغيير مدير الجهاز.</string>
+    <string name="notif_service_title">حماية PowerLock نشطة</string>
+    <string name="notif_service_text_standard">تتم مراقبة أحداث القفل والفتح وإيقاف التشغيل. تُطبّق صلاحيات مدير الجهاز عند تفعيلها.</string>
+    <string name="notif_service_text_owner">وضع مالك الجهاز (Device Owner) نشط. سياسات الحماية والمراقبة تعمل الآن.</string>
+
+    <!-- التنبيهات -->
+    <string name="alert_protection_disabled_title">تم تعطيل الحماية</string>
+    <string name="alert_protection_disabled_message">تم إيقاف وضع حماية PowerLock بعد التحقق من هوية المستخدم.</string>
+    <string name="alert_admin_disable_title">محاولة إلغاء مدير الجهاز</string>
+    <string name="alert_admin_disable_message">تم فتح شاشة النظام لمحاولة تعطيل صلاحية مدير الجهاز لتطبيق PowerLock.</string>
+    <string name="alert_admin_disabled_title">تم إلغاء مدير الجهاز</string>
+    <string name="alert_admin_disabled_message">فقد تطبيق PowerLock صلاحية مدير الجهاز. القفل الفوري ومراقبة الفتح الفاشل متوقفة الآن.</string>
+    <string name="alert_unauthorized_attempt_title">محاولات مصادقة غير مصرح بها</string>
+    <string name="alert_unauthorized_attempt_message">تم تسجيل %1$d محاولات مصادقة فاشلة متتالية داخل PowerLock.</string>
+    <string name="alert_failed_unlock_title">محاولات فك قفل فاشلة متكررة</string>
+    <string name="alert_failed_unlock_message">رصد نظام Android عدد %1$d محاولات فاشلة لفتح قفل الجهاز.</string>
+    <string name="alert_autostart_blocked_title">قيّد النظام التشغيل التلقائي</string>
+    <string name="alert_autostart_blocked_message">افتح تطبيق PowerLock لاستئناف خدمة المراقبة بعد إعادة التشغيل.</string>
+
+    <!-- المستويات والحالات -->
+    <string name="tier_maximum">قصوى</string>
+    <string name="tier_high">عالية</string>
+    <string name="tier_medium">متوسطة</string>
+    <string name="tier_low">منخفضة</string>
+    <string name="tier_critical">حرجة</string>
+    <string name="status_protected">الحماية مفعّلة</string>
+    <string name="status_unprotected">الحماية متوقفة</string>
+    <string name="status_never">لم يتم التحقق بعد</string>
+    <string name="status_enabled">مفعّل</string>
+    <string name="status_locked">مقفل</string>
+    <string name="status_granted">ممنوحة</string>
+    <string name="status_missing">مفقودة</string>
+    <string name="status_ready">جاهزة</string>
+    <string name="status_optional">اختيارية</string>
+    <string name="status_active">نشط</string>
+    <string name="status_inactive">غير نشط</string>
+    <string name="status_standard_mode">الوضع القياسي</string>
+    <string name="status_exempt">مستثنى</string>
+    <string name="status_restricted">مقيّد</string>
+    <string name="status_running">تعمل</string>
+    <string name="status_stopped">متوقفة</string>
+    <string name="mode_owner_badge">مالك الجهاز</string>
+    <string name="mode_admin_badge">مدير الجهاز</string>
+    <string name="mode_standard_badge">قياسي</string>
+
+    <!-- الصفحة الرئيسية -->
+    <string name="action_enable_protection">تفعيل الحماية</string>
+    <string name="action_disable_protection">إيقاف الحماية</string>
+    <string name="home_failed_attempts_banner">تحذير: تم تسجيل %1$d محاولات تحقق فاشلة متتالية.</string>
+    <string name="card_device_status">حالة الجهاز</string>
+    <string name="card_protection_level">مستوى الحماية</string>
+    <string name="card_last_verification">آخر عملية تحقق</string>
+    <string name="device_secured">قفل الشاشة مفعّل</string>
+    <string name="device_lock_missing">لا يوجد قفل شاشة</string>
+    <string name="controls_active_ratio">%1$d من %2$d عناصر نشطة</string>
+    <string name="last_verification_hint">تحقق من هويتك باستخدام قفل الجهاز</string>
+    <string name="action_emergency_lock">قفل فوري</string>
+    <string name="action_activate_admin_short">تفعيل المدير</string>
+    <string name="action_official_api_hint">واجهة DPM الرسمية</string>
+    <string name="action_test_protection">اختبار الحماية</string>
+    <string name="action_live_audit_hint">فحص فعلي للنظام</string>
+    <string name="home_os_notice_title">حدود نظام Android الرسمية</string>
+    <string name="home_os_notice_body">لا يسمح نظام Android للتطبيقات العادية بحظر زر الطاقة المادي أو قائمة إيقاف التشغيل دون صلاحيات Root أو النظام. ينفذ PowerLock أقوى البدائل الرسمية: التحقق بالبصمة/قفل الجهاز، القفل الفوري بمدير الجهاز، الحفظ بعد إعادة التشغيل (Direct Boot)، سجل الأحداث، وسياسات Device Owner عند توفرها.</string>
+    <string name="action_view_limits_and_permissions">عرض حدود النظام والصلاحيات ←</string>
+
+    <!-- المصادقة والرسائل -->
+    <string name="auth_prompt_title">التحقق من هوية PowerLock</string>
+    <string name="auth_prompt_description">أكّد هويتك باستخدام قفل الجهاز الأصلي (PIN أو نمط أو كلمة مرور) أو البصمة.</string>
+    <string name="auth_reason_disable_protection">أكّد هويتك لإيقاف حماية PowerLock</string>
+    <string name="auth_reason_change_settings">أكّد هويتك لتعديل إعدادات الحماية</string>
+    <string name="auth_reason_change_policy">أكّد هويتك لتعديل سياسة مالك الجهاز</string>
+    <string name="auth_reason_clear_log">أكّد هويتك لمسح سجل الأحداث</string>
+    <string name="auth_reason_revoke_admin">أكّد هويتك لإلغاء صلاحية مدير الجهاز</string>
+    <string name="auth_reason_test">اختبار عمل BiometricPrompt وقفل الجهاز</string>
+    <string name="auth_method_biometric">مصادقة بيومترية (البصمة)</string>
+    <string name="auth_method_credential">قفل الجهاز (PIN / نمط / كلمة مرور)</string>
+    <string name="auth_method_verified">مصادقة النظام</string>
+
+    <string name="msg_protection_enabled">تم تفعيل الحماية وتشغيل خدمة المراقبة.</string>
+    <string name="msg_protection_enabled_service_limited">تم تفعيل الحماية، لكن النظام قيّد تشغيل الخدمة الأمامية.</string>
+    <string name="msg_protection_disabled">تم إيقاف الحماية بعد التحقق من هويتك.</string>
+    <string name="msg_auth_test_success">تم التحقق من الهوية بنجاح عبر نظام Android.</string>
+    <string name="msg_auth_failed">فشلت المصادقة وتم تسجيل المحاولة.</string>
+    <string name="msg_auth_lockout">محاولات فاشلة كثيرة. قام النظام بإيقاف البصمة مؤقتاً.</string>
+    <string name="msg_auth_cancelled">تم إلغاء عملية التحقق.</string>
+    <string name="msg_auto_locked_after_failures">تم قفل الجهاز فوراً بعد بلوغ حد المحاولات الفاشلة.</string>
+    <string name="msg_no_device_lock_configured">لا يوجد قفل شاشة مفعّل. يرجى تعيين PIN أو نمط أو كلمة مرور في إعدادات Android.</string>
+    <string name="msg_settings_saved">تم حفظ إعداد الأمان.</string>
+    <string name="msg_log_cleared">تم مسح سجل الأحداث.</string>
+    <string name="msg_admin_removed">تم إلغاء صلاحية مدير الجهاز.</string>
+    <string name="msg_command_copied">تم نسخ أمر ADB إلى الحافظة.</string>
+    <string name="msg_policy_failed">تعذّر تنفيذ الإجراء</string>
+
+    <!-- البصمة -->
+    <string name="bio_ready_strong">المصادقة البيومترية القوية (Class 3) جاهزة</string>
+    <string name="bio_ready_weak">المصادقة البيومترية جاهزة (Class 2)</string>
+    <string name="bio_not_enrolled">المستشعر متوفر ولكن لا توجد بصمة مسجلة</string>
+    <string name="bio_no_hardware">لا يوجد مستشعر بصمة في الجهاز</string>
+    <string name="bio_hw_unavailable">مستشعر البصمة غير متاح حالياً</string>
+    <string name="bio_unavailable">المصادقة البيومترية غير متاحة</string>
+
+    <!-- سجل الأحداث -->
+    <string name="events_title">سجل الأحداث الأمني</string>
+    <string name="events_subtitle">%1$d حدث مسجّل</string>
+    <string name="events_empty">لا توجد أحداث مطابقة لهذا التصنيف حالياً.</string>
+    <string name="action_clear_log">مسح السجل</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_auth">المصادقة</string>
+    <string name="filter_alerts">التنبيهات</string>
+    <string name="filter_system">النظام</string>
+
+    <string name="evt_protection_enabled">تفعيل الحماية</string>
+    <string name="evt_protection_disabled">تعطيل الحماية</string>
+    <string name="evt_service_started">تشغيل خدمة المراقبة</string>
+    <string name="evt_service_stopped">إيقاف خدمة المراقبة</string>
+    <string name="evt_auth_success">نجاح التحقق من الهوية</string>
+    <string name="evt_auth_failed">فشل التحقق من الهوية</string>
+    <string name="evt_auth_cancelled">إلغاء التحقق</string>
+    <string name="evt_auth_lockout">قفل مؤقت للبصمة</string>
+    <string name="evt_emergency_lock">قفل فوري للطوارئ</string>
+    <string name="evt_failed_auth_auto_lock">قفل تلقائي بعد محاولات فاشلة</string>
+    <string name="evt_system_login_failed">فشل فتح قفل النظام</string>
+    <string name="evt_system_login_succeeded">نجاح فتح قفل النظام</string>
+    <string name="evt_admin_enabled">تفعيل مدير الجهاز</string>
+    <string name="evt_admin_disable_requested">محاولة إلغاء مدير الجهاز</string>
+    <string name="evt_admin_disabled">إلغاء مدير الجهاز</string>
+    <string name="evt_owner_policy_updated">تحديث سياسة مالك الجهاز</string>
+    <string name="evt_owner_policy_error">رفض النظام لسياسة مالك الجهاز</string>
+    <string name="evt_boot_completed">اكتمال تشغيل الجهاز</string>
+    <string name="evt_locked_boot_completed">رصد إعادة تشغيل (Direct Boot)</string>
+    <string name="evt_shutdown_detected">رصد إشارة إيقاف التشغيل</string>
+    <string name="evt_screen_off">إطفاء الشاشة</string>
+    <string name="evt_user_present">فتح قفل الجهاز</string>
+    <string name="evt_package_replaced">تحديث تطبيق PowerLock</string>
+    <string name="evt_settings_changed">تعديل إعداد أمان</string>
+    <string name="evt_diagnostic_run">تنفيذ اختبار مستوى الحماية</string>
+    <string name="evt_log_cleared">مسح سجل الأحداث</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_title">إعدادات الحماية</string>
+    <string name="settings_auth_notice">جميع التغييرات الحساسة تتطلب مصادقة قفل الجهاز.</string>
+    <string name="section_core_protection">الحماية الأساسية</string>
+    <string name="setting_auto_boot_title">تفعيل تلقائي عند التشغيل</string>
+    <string name="setting_auto_boot_desc">إعادة تشغيل خدمة المراقبة تلقائياً بعد إعادة تشغيل الهاتف باستخدام Direct Boot.</string>
+    <string name="setting_notify_disable_title">إشعارات عند تعطيل الحماية</string>
+    <string name="setting_notify_disable_desc">إرسال إشعارات عالية الأولوية عند إيقاف الحماية أو رصد محاولات فاشلة.</string>
+    <string name="setting_lock_failed_title">قفل تلقائي عند فشل التحقق</string>
+    <string name="setting_lock_failed_desc_active">ينفذ DevicePolicyManager.lockNow() فور بلوغ عدد المحاولات الفاشلة المحدد.</string>
+    <string name="setting_lock_failed_desc_admin_needed">فعّل صلاحية مدير الجهاز أولاً لاستخدام القفل التلقائي.</string>
+    <string name="setting_threshold_label">عدد المحاولات الفاشلة قبل القفل</string>
+
+    <string name="section_device_owner">سياسات مالك الجهاز (Device Owner)</string>
+    <string name="section_device_owner_sub">واجهات Android Enterprise الرسمية (تتطلب تفعيل Device Owner)</string>
+    <string name="owner_status_active">وضع مالك الجهاز نشط</string>
+    <string name="owner_status_inactive">الجهاز غير مُعدّ كـ Device Owner</string>
+    <string name="setting_disallow_safe_boot_title">منع الوضع الآمن (Safe Boot)</string>
+    <string name="setting_disallow_safe_boot_desc">يطبّق UserManager.DISALLOW_SAFE_BOOT لمنع تجاوز التطبيقات عبر الوضع الآمن.</string>
+    <string name="setting_disallow_factory_reset_title">منع إعادة ضبط المصنع</string>
+    <string name="setting_disallow_factory_reset_desc">يطبّق UserManager.DISALLOW_FACTORY_RESET من داخل إعدادات النظام.</string>
+    <string name="action_how_to_enable_owner">كيفية تفعيل Device Owner عبر ADB ←</string>
+
+    <string name="section_language">اللغة والاتجاه</string>
+    <string name="setting_language_title">لغة التطبيق</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="lang_system">النظام</string>
+
+    <string name="section_testing">التحقق والاختبار</string>
+    <string name="action_test_auth_now">اختبار البصمة وقفل الجهاز</string>
+
+    <!-- الصلاحيات وحدود النظام -->
+    <string name="permissions_title">الصلاحيات وحدود النظام</string>
+    <string name="permissions_subtitle">الحالة الفعلية لواجهات الأمان الرسمية في Android</string>
+    <string name="limits_card_title">مهم جداً: حدود نظام Android الرسمية</string>
+    <string name="limits_card_point_1">• لا تستطيع التطبيقات العادية حظر زر الطاقة المادي أو قائمة إيقاف التشغيل أو إعادة التشغيل القسرية.</string>
+    <string name="limits_card_point_2">• حتى في وضع Device Owner، يتيح النظام منع الوضع الآمن وضبط المصنع، لكن إيقاف التشغيل المادي يبقى تحت سيطرة النواة/النظام.</string>
+    <string name="limits_card_point_3">• لا يستخدم PowerLock صلاحيات Root أو طرق اختراق أو شاشات تزييف وهمية، بل يعتمد بالكامل على Keyguard وBiometricPrompt وDevice Admin وDirect Boot وForeground Service وDevice Owner.</string>
+
+    <string name="section_permissions_list">عناصر الأمان والصلاحيات</string>
+    <string name="perm_screen_lock_title">قفل شاشة الجهاز (Keyguard)</string>
+    <string name="perm_screen_lock_desc">ضروري للتحقق من هوية المستخدم عبر النظام دون تخزين أي رمز PIN أو كلمة مرور.</string>
+    <string name="perm_biometric_title">المصادقة البيومترية (BiometricPrompt)</string>
+    <string name="perm_device_admin_title">مدير الجهاز (Device Admin)</string>
+    <string name="perm_device_admin_desc">يتيح القفل الفوري (lockNow) واستقبال عدّاد محاولات فك القفل الفاشلة (watch-login).</string>
+    <string name="perm_device_owner_title">وضع مالك الجهاز (Device Owner)</string>
+    <string name="perm_device_owner_desc">يفتح سياسات DISALLOW_SAFE_BOOT وDISALLOW_FACTORY_RESET الرسمية.</string>
+    <string name="perm_notifications_title">إشعارات الأمان</string>
+    <string name="perm_notifications_desc">مطلوبة على Android 13+ لعرض الإشعار الدائم وتنبيهات العبث عالية الأولوية.</string>
+    <string name="perm_battery_title">استثناء تحسين البطارية</string>
+    <string name="perm_battery_desc">يقلل احتمالية إيقاف خدمة المراقبة بواسطة وضع توفير الطاقة (Doze).</string>
+    <string name="perm_service_title">خدمة الحراسة الأمامية</string>
+    <string name="perm_service_desc">خدمة Foreground من نوع specialUse لمراقبة أحداث الشاشة وإشارة إيقاف التشغيل.</string>
+
+    <string name="action_configure">إعداد</string>
+    <string name="action_activate">تفعيل</string>
+    <string name="action_revoke_with_auth">إلغاء (بمصادقة)</string>
+    <string name="action_view_setup_guide">دليل الإعداد</string>
+    <string name="action_grant">منح</string>
+    <string name="action_allow">سماح</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_fix_now">إصلاح الآن</string>
+    <string name="action_copy_command">نسخ الأمر</string>
+
+    <string name="section_device_capabilities">قدرات الجهاز وإصدار Android</string>
+    <string name="cap_android_version">إصدار Android</string>
+    <string name="cap_security_patch">التصحيح الأمني</string>
+    <string name="cap_direct_boot">تخزين Direct Boot</string>
+    <string name="cap_biometric_api30">وضع واجهة البصمة</string>
+    <string name="cap_per_app_locale">لغة لكل تطبيق</string>
+
+    <!-- اختبار مستوى الحماية -->
+    <string name="diag_title">نتيجة اختبار مستوى الحماية</string>
+    <string name="diag_summary">النتيجة الفعلية: %1$d%% • %2$s</string>
+    <string name="diag_count_pass">ناجح: %1$d</string>
+    <string name="diag_count_warn">تحذير: %1$d</string>
+    <string name="diag_count_fail">فشل: %1$d</string>
+    <string name="diag_protection_mode">وضع الحماية</string>
+    <string name="diag_protection_mode_pass">حماية PowerLock مفعّلة حالياً.</string>
+    <string name="diag_protection_mode_fail">وضع الحماية متوقف.</string>
+    <string name="diag_screen_lock">قفل الشاشة الأصلي (Keyguard)</string>
+    <string name="diag_screen_lock_pass">قفل PIN أو النمط أو كلمة المرور مفعّل.</string>
+    <string name="diag_screen_lock_fail">لا يوجد قفل شاشة؛ لن تعمل بوابة المصادقة بأمان.</string>
+    <string name="diag_biometric">المصادقة البيومترية</string>
+    <string name="diag_biometric_strong">البصمة القوية (Class 3) جاهزة للاستخدام.</string>
+    <string name="diag_biometric_weak">البصمة مسجلة وجاهزة للاستخدام.</string>
+    <string name="diag_biometric_not_enrolled">المستشعر موجود ولكن لا توجد بصمة مسجلة.</string>
+    <string name="diag_biometric_unavailable">المستشعر غير متاح؛ سيتم استخدام قفل الجهاز الأصلي.</string>
+    <string name="diag_device_admin">مدير الجهاز (Device Admin)</string>
+    <string name="diag_device_admin_pass">نشط: القفل الفوري ومراقبة المحاولات الفاشلة مفعّلة.</string>
+    <string name="diag_device_admin_warn">غير نشط: فعّله لدعم القفل الفوري وتنبيهات الفتح الفاشل.</string>
+    <string name="diag_device_owner">وضع مالك الجهاز (Device Owner)</string>
+    <string name="diag_device_owner_pass">مُعدّ: قيود الوضع الآمن وإعادة ضبط المصنع متاحة.</string>
+    <string name="diag_device_owner_standard">الوضع القياسي: يتطلب Device Owner إعداداً عبر ADB على جهاز مهيأ بدون حسابات.</string>
+    <string name="diag_guard_service">خدمة الحراسة الأمامية</string>
+    <string name="diag_guard_service_pass">تعمل وتراقب أحداث النظام.</string>
+    <string name="diag_guard_service_fail">الحماية مفعّلة لكن الخدمة الأمامية متوقفة.</string>
+    <string name="diag_guard_service_warn">متوقفة لأن وضع الحماية غير مفعّل.</string>
+    <string name="diag_notifications">إشعارات التنبيه</string>
+    <string name="diag_notifications_pass">الإشعارات مسموحة لعرض الحالة والتنبيهات الأمنية.</string>
+    <string name="diag_notifications_warn">الإشعارات محظورة أو مرفوضة؛ قد لا تظهر تنبيهات العبث.</string>
+    <string name="diag_battery">استثناء تحسين البطارية</string>
+    <string name="diag_battery_pass">التطبيق مستثنى من قيود تحسين البطارية.</string>
+    <string name="diag_battery_warn">قد يقيّد النظام الخدمة في الخلفية أثناء السكون (Doze).</string>
+    <string name="diag_direct_boot">تخزين Direct Boot</string>
+    <string name="diag_direct_boot_pass">التخزين المحمي للجهاز نشط لاستعادة الحماية بعد الإقلاع.</string>
+    <string name="diag_direct_boot_warn">التخزين المحمي للجهاز غير متاح.</string>
+
+    <!-- دليل Device Owner -->
+    <string name="owner_guide_title">إعداد مالك الجهاز (Device Owner)</string>
+    <string name="owner_guide_active_body">تطبيق PowerLock مُعدّ بالفعل كـ Device Owner على هذا الجهاز. يمكنك إدارة السياسات الرسمية من الإعدادات.</string>
+    <string name="owner_guide_body">يسمح نظام Android بتعيين Device Owner عبر ADB فقط على جهاز مُعاد ضبطه حديثاً ولا يحتوي على أي حساب Google أو حساب شخصي. نفّذ الأمر الرسمي التالي من حاسوب موثوق:</string>
+    <string name="owner_guide_limit_note">ملاحظة: يتيح Device Owner منع الوضع الآمن وضبط المصنع، لكنه لا يستطيع منع إعادة التشغيل القسرية عبر زر الطاقة المادي.</string>
+</resources>

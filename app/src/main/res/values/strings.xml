@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PowerLock</string>
+    <string name="app_brand_title">PowerLock</string>
+    <string name="app_brand_subtitle">Power &amp; Device Protection</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_events">Events</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_permissions">Permissions</string>
+
+    <!-- Device Admin -->
+    <string name="device_admin_label">PowerLock Security Guard</string>
+    <string name="device_admin_description">Allows PowerLock to lock the device immediately on demand or after repeated failed authentication attempts, and to log failed screen-unlock counts using official Android APIs.</string>
+    <string name="device_admin_prompt_explanation">Enable PowerLock as a Device Administrator to support emergency locking and failed-login security alerts.</string>
+    <string name="device_admin_disable_warning">Warning: Revoking PowerLock Device Administrator disables emergency lock and failed-unlock monitoring. This attempt has been logged.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_service_name">PowerLock Protection Service</string>
+    <string name="notif_channel_service_desc">Ongoing status notification while PowerLock monitoring is enabled.</string>
+    <string name="notif_channel_alerts_name">PowerLock Security Alerts</string>
+    <string name="notif_channel_alerts_desc">High-priority alerts for protection disablement, unauthorized attempts, and Device Admin changes.</string>
+    <string name="notif_service_title">PowerLock Protection Active</string>
+    <string name="notif_service_text_standard">Monitoring lock, unlock, and shutdown broadcasts. Device Admin/Owner controls apply where enabled.</string>
+    <string name="notif_service_text_owner">Device Owner protection active. Policy hardening and event monitoring are running.</string>
+
+    <!-- Alerts -->
+    <string name="alert_protection_disabled_title">Protection Disabled</string>
+    <string name="alert_protection_disabled_message">PowerLock protection was turned off after device authentication.</string>
+    <string name="alert_admin_disable_title">Device Admin Revocation Attempt</string>
+    <string name="alert_admin_disable_message">Someone opened the system screen to disable PowerLock Device Administrator.</string>
+    <string name="alert_admin_disabled_title">Device Admin Disabled</string>
+    <string name="alert_admin_disabled_message">PowerLock lost Device Administrator privileges. Emergency lock and watch-login are inactive.</string>
+    <string name="alert_unauthorized_attempt_title">Unauthorized Authentication Attempts</string>
+    <string name="alert_unauthorized_attempt_message">%1$d consecutive failed authentication attempts were recorded in PowerLock.</string>
+    <string name="alert_failed_unlock_title">Repeated Failed Screen Unlocks</string>
+    <string name="alert_failed_unlock_message">%1$d failed device unlock attempts reported by Android DevicePolicyManager.</string>
+    <string name="alert_autostart_blocked_title">Auto-Start Limited by Android</string>
+    <string name="alert_autostart_blocked_message">Open PowerLock to resume foreground monitoring after reboot.</string>
+
+    <!-- Tiers & Status -->
+    <string name="tier_maximum">MAXIMUM</string>
+    <string name="tier_high">HIGH</string>
+    <string name="tier_medium">MEDIUM</string>
+    <string name="tier_low">LOW</string>
+    <string name="tier_critical">CRITICAL</string>
+    <string name="status_protected">Protection Active</string>
+    <string name="status_unprotected">Protection Inactive</string>
+    <string name="status_never">Never verified</string>
+    <string name="status_enabled">Enabled</string>
+    <string name="status_locked">Locked</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_missing">Missing</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_optional">Optional</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="status_standard_mode">Standard Mode</string>
+    <string name="status_exempt">Exempt</string>
+    <string name="status_restricted">Restricted</string>
+    <string name="status_running">Running</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="mode_owner_badge">DEVICE OWNER</string>
+    <string name="mode_admin_badge">DEVICE ADMIN</string>
+    <string name="mode_standard_badge">STANDARD</string>
+
+    <!-- Home -->
+    <string name="action_enable_protection">Enable Protection</string>
+    <string name="action_disable_protection">Disable Protection</string>
+    <string name="home_failed_attempts_banner">Warning: %1$d consecutive failed authentication attempts recorded.</string>
+    <string name="card_device_status">Device Status</string>
+    <string name="card_protection_level">Protection Level</string>
+    <string name="card_last_verification">Last Verification</string>
+    <string name="device_secured">Screen Lock Active</string>
+    <string name="device_lock_missing">No Screen Lock</string>
+    <string name="controls_active_ratio">%1$d of %2$d controls active</string>
+    <string name="last_verification_hint">Authenticate to verify your identity</string>
+    <string name="action_emergency_lock">Lock Now</string>
+    <string name="action_activate_admin_short">Enable Admin</string>
+    <string name="action_official_api_hint">Official DPM API</string>
+    <string name="action_test_protection">Run Audit</string>
+    <string name="action_live_audit_hint">Real OS checks</string>
+    <string name="home_os_notice_title">Android Security Boundary</string>
+    <string name="home_os_notice_body">Standard Android apps cannot block the physical power button or system power menu without root or firmware privileges. PowerLock applies the strongest official controls: Biometric/Keyguard gating, Device Admin lock, Direct Boot resilience, event logging, and optional Device Owner policies.</string>
+    <string name="action_view_limits_and_permissions">View OS limits &amp; permissions →</string>
+
+    <!-- Auth Prompt & Messages -->
+    <string name="auth_prompt_title">PowerLock Verification</string>
+    <string name="auth_prompt_description">Verify your identity using your native screen lock (PIN, Pattern, Password) or biometrics.</string>
+    <string name="auth_reason_disable_protection">Authenticate to disable PowerLock protection</string>
+    <string name="auth_reason_change_settings">Authenticate to modify security settings</string>
+    <string name="auth_reason_change_policy">Authenticate to modify Device Owner policy</string>
+    <string name="auth_reason_clear_log">Authenticate to clear the audit log</string>
+    <string name="auth_reason_revoke_admin">Authenticate to revoke Device Administrator</string>
+    <string name="auth_reason_test">Verify BiometricPrompt &amp; Keyguard integration</string>
+    <string name="auth_method_biometric">Biometric Authentication</string>
+    <string name="auth_method_credential">Device Lock (PIN / Pattern / Password)</string>
+    <string name="auth_method_verified">Device Authentication</string>
+
+    <string name="msg_protection_enabled">Protection enabled and guard service started.</string>
+    <string name="msg_protection_enabled_service_limited">Protection enabled. Foreground service was restricted by OS policies.</string>
+    <string name="msg_protection_disabled">Protection disabled after verified authentication.</string>
+    <string name="msg_auth_test_success">Identity verified successfully via Android system lock.</string>
+    <string name="msg_auth_failed">Authentication failed. This attempt was logged.</string>
+    <string name="msg_auth_lockout">Too many failed attempts. Biometrics temporarily locked by Android.</string>
+    <string name="msg_auth_cancelled">Authentication cancelled.</string>
+    <string name="msg_auto_locked_after_failures">Device locked immediately after reaching failed-attempt threshold.</string>
+    <string name="msg_no_device_lock_configured">No device screen lock configured. Set a PIN, Pattern, or Password in Android Settings.</string>
+    <string name="msg_settings_saved">Security setting updated.</string>
+    <string name="msg_log_cleared">Audit log cleared.</string>
+    <string name="msg_admin_removed">Device Administrator revoked.</string>
+    <string name="msg_command_copied">ADB command copied to clipboard.</string>
+    <string name="msg_policy_failed">Action could not be completed</string>
+
+    <!-- Biometric Labels -->
+    <string name="bio_ready_strong">Strong biometrics (Class 3) ready</string>
+    <string name="bio_ready_weak">Biometrics ready (Class 2)</string>
+    <string name="bio_not_enrolled">Hardware present, no fingerprint/face enrolled</string>
+    <string name="bio_no_hardware">No biometric hardware detected</string>
+    <string name="bio_hw_unavailable">Biometric hardware temporarily unavailable</string>
+    <string name="bio_unavailable">Biometric authentication unavailable</string>
+
+    <!-- Events -->
+    <string name="events_title">Security Audit Log</string>
+    <string name="events_subtitle">%1$d recorded events</string>
+    <string name="events_empty">No events recorded for this filter yet.</string>
+    <string name="action_clear_log">Clear log</string>
+    <string name="filter_all">All</string>
+    <string name="filter_auth">Auth</string>
+    <string name="filter_alerts">Alerts</string>
+    <string name="filter_system">System</string>
+
+    <string name="evt_protection_enabled">Protection Enabled</string>
+    <string name="evt_protection_disabled">Protection Disabled</string>
+    <string name="evt_service_started">Guard Service Started</string>
+    <string name="evt_service_stopped">Guard Service Stopped</string>
+    <string name="evt_auth_success">Authentication Succeeded</string>
+    <string name="evt_auth_failed">Authentication Failed</string>
+    <string name="evt_auth_cancelled">Authentication Cancelled</string>
+    <string name="evt_auth_lockout">Biometric Lockout</string>
+    <string name="evt_emergency_lock">Emergency Device Lock</string>
+    <string name="evt_failed_auth_auto_lock">Auto-Locked After Failed Auth</string>
+    <string name="evt_system_login_failed">System Unlock Failed</string>
+    <string name="evt_system_login_succeeded">System Unlock Succeeded</string>
+    <string name="evt_admin_enabled">Device Admin Activated</string>
+    <string name="evt_admin_disable_requested">Device Admin Revocation Attempt</string>
+    <string name="evt_admin_disabled">Device Admin Revoked</string>
+    <string name="evt_owner_policy_updated">Device Owner Policy Updated</string>
+    <string name="evt_owner_policy_error">Device Owner Policy Rejected</string>
+    <string name="evt_boot_completed">Device Boot Completed</string>
+    <string name="evt_locked_boot_completed">Reboot Detected (Direct Boot)</string>
+    <string name="evt_shutdown_detected">Shutdown Broadcast Detected</string>
+    <string name="evt_screen_off">Screen Turned Off</string>
+    <string name="evt_user_present">User Unlocked Device</string>
+    <string name="evt_package_replaced">PowerLock App Updated</string>
+    <string name="evt_settings_changed">Security Setting Changed</string>
+    <string name="evt_diagnostic_run">Protection Audit Executed</string>
+    <string name="evt_log_cleared">Audit Log Cleared</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Security Settings</string>
+    <string name="settings_auth_notice">All sensitive changes require native device authentication.</string>
+    <string name="section_core_protection">Core Protection</string>
+    <string name="setting_auto_boot_title">Auto-start on boot</string>
+    <string name="setting_auto_boot_desc">Restart protection service automatically after reboot using Direct Boot storage.</string>
+    <string name="setting_notify_disable_title">Alerts on disable or tamper</string>
+    <string name="setting_notify_disable_desc">Post high-priority notifications when protection is disabled or failed attempts occur.</string>
+    <string name="setting_lock_failed_title">Auto-lock after failed attempts</string>
+    <string name="setting_lock_failed_desc_active">Calls DevicePolicyManager.lockNow() when consecutive auth failures reach the threshold.</string>
+    <string name="setting_lock_failed_desc_admin_needed">Activate Device Administrator first to enable automatic device lock.</string>
+    <string name="setting_threshold_label">Failed-attempt threshold</string>
+
+    <string name="section_device_owner">Device Owner Hardening</string>
+    <string name="section_device_owner_sub">Official Android Enterprise APIs (requires Device Owner provisioning)</string>
+    <string name="owner_status_active">Device Owner Active</string>
+    <string name="owner_status_inactive">Not Provisioned as Device Owner</string>
+    <string name="setting_disallow_safe_boot_title">Block Safe Boot</string>
+    <string name="setting_disallow_safe_boot_desc">Applies UserManager.DISALLOW_SAFE_BOOT to block bypassing apps via Safe Mode.</string>
+    <string name="setting_disallow_factory_reset_title">Block Factory Reset</string>
+    <string name="setting_disallow_factory_reset_desc">Applies UserManager.DISALLOW_FACTORY_RESET from Android Settings.</string>
+    <string name="action_how_to_enable_owner">How to provision Device Owner (ADB) →</string>
+
+    <string name="section_language">Language &amp; Direction</string>
+    <string name="setting_language_title">App Language</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="lang_system">System</string>
+
+    <string name="section_testing">Security Verification</string>
+    <string name="action_test_auth_now">Test Biometric / Lock Auth</string>
+
+    <!-- Permissions & Limits -->
+    <string name="permissions_title">Permissions &amp; Limits</string>
+    <string name="permissions_subtitle">Live state of official Android security APIs</string>
+    <string name="limits_card_title">Important: Official Android OS Limits</string>
+    <string name="limits_card_point_1">• Standard apps CANNOT block the hardware power button, system shutdown menu, or forced 10-second reboot.</string>
+    <string name="limits_card_point_2">• Even in Device Owner mode, Android only allows hardening against Safe Boot, Factory Reset, and unauthorized uninstall — hardware shutdown remains controlled by the OS/kernel.</string>
+    <string name="limits_card_point_3">• PowerLock never uses root, exploits, or fake overlay screens. It uses official Keyguard, BiometricPrompt, Device Admin, Direct Boot, Foreground Service, and optional Device Owner policies.</string>
+
+    <string name="section_permissions_list">Security Controls</string>
+    <string name="perm_screen_lock_title">Device Screen Lock (Keyguard)</string>
+    <string name="perm_screen_lock_desc">Required so PowerLock can delegate authentication to Android without storing any PIN or password.</string>
+    <string name="perm_biometric_title">BiometricPrompt</string>
+    <string name="perm_device_admin_title">Device Administrator</string>
+    <string name="perm_device_admin_desc">Enables emergency lock (lockNow) and official failed screen-unlock reporting (watch-login).</string>
+    <string name="perm_device_owner_title">Device Owner Mode (MDM)</string>
+    <string name="perm_device_owner_desc">Unlocks DISALLOW_SAFE_BOOT and DISALLOW_FACTORY_RESET via DevicePolicyManager.</string>
+    <string name="perm_notifications_title">Security Notifications</string>
+    <string name="perm_notifications_desc">Required for Android 13+ ongoing protection status and high-priority tamper alerts.</string>
+    <string name="perm_battery_title">Battery Optimization Exemption</string>
+    <string name="perm_battery_desc">Helps prevent aggressive Doze killing the foreground guard monitor.</string>
+    <string name="perm_service_title">Foreground Guard Service</string>
+    <string name="perm_service_desc">Live specialUse foreground service monitoring screen and shutdown broadcasts.</string>
+
+    <string name="action_configure">Configure</string>
+    <string name="action_activate">Activate</string>
+    <string name="action_revoke_with_auth">Revoke (Auth)</string>
+    <string name="action_view_setup_guide">Setup Guide</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_close">Close</string>
+    <string name="action_fix_now">Fix Now</string>
+    <string name="action_copy_command">Copy Command</string>
+
+    <string name="section_device_capabilities">Device Capabilities Matrix</string>
+    <string name="cap_android_version">Android Version</string>
+    <string name="cap_security_patch">Security Patch</string>
+    <string name="cap_direct_boot">Direct Boot Storage</string>
+    <string name="cap_biometric_api30">Biometric API Mode</string>
+    <string name="cap_per_app_locale">Per-App Locale</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">Protection Level Audit</string>
+    <string name="diag_summary">Live Score: %1$d%% • %2$s</string>
+    <string name="diag_count_pass">Pass: %1$d</string>
+    <string name="diag_count_warn">Warn: %1$d</string>
+    <string name="diag_count_fail">Fail: %1$d</string>
+    <string name="diag_protection_mode">Protection Mode</string>
+    <string name="diag_protection_mode_pass">PowerLock protection is currently enabled.</string>
+    <string name="diag_protection_mode_fail">Protection mode is turned off.</string>
+    <string name="diag_screen_lock">Native Screen Lock (Keyguard)</string>
+    <string name="diag_screen_lock_pass">PIN, Pattern, or Password is active on this device.</string>
+    <string name="diag_screen_lock_fail">No device screen lock is set. Authentication gating cannot work safely.</string>
+    <string name="diag_biometric">Biometric Authentication</string>
+    <string name="diag_biometric_strong">Class 3 strong biometrics are ready for BiometricPrompt.</string>
+    <string name="diag_biometric_weak">Biometric hardware is enrolled and ready.</string>
+    <string name="diag_biometric_not_enrolled">Biometric sensor detected, but no fingerprint/face is enrolled.</string>
+    <string name="diag_biometric_unavailable">Biometric hardware unavailable; Keyguard PIN/Pattern/Password will be used.</string>
+    <string name="diag_device_admin">Device Administrator</string>
+    <string name="diag_device_admin_pass">Active: emergency lock and watch-login callbacks enabled.</string>
+    <string name="diag_device_admin_warn">Inactive: activate to enable instant lock and failed-unlock alerts.</string>
+    <string name="diag_device_owner">Device Owner Mode</string>
+    <string name="diag_device_owner_pass">Provisioned: Safe Boot and Factory Reset restrictions available.</string>
+    <string name="diag_device_owner_standard">Standard mode: normal user devices require ADB provisioning on a fresh device (no accounts) for Device Owner.</string>
+    <string name="diag_guard_service">Foreground Guard Service</string>
+    <string name="diag_guard_service_pass">Running and monitoring system broadcasts.</string>
+    <string name="diag_guard_service_fail">Protection is enabled, but the foreground service is not running.</string>
+    <string name="diag_guard_service_warn">Stopped because protection mode is disabled.</string>
+    <string name="diag_notifications">Alert Notifications</string>
+    <string name="diag_notifications_pass">Notifications are permitted for status and tamper alerts.</string>
+    <string name="diag_notifications_warn">Notifications are blocked or denied; tamper alerts may not appear.</string>
+    <string name="diag_battery">Battery Optimization Exemption</string>
+    <string name="diag_battery_pass">PowerLock is exempt from battery optimization.</string>
+    <string name="diag_battery_warn">Android may restrict background guard execution during Doze.</string>
+    <string name="diag_direct_boot">Direct Boot Storage</string>
+    <string name="diag_direct_boot_pass">Device-protected storage is active for reboot recovery.</string>
+    <string name="diag_direct_boot_warn">Device-protected storage is unavailable.</string>
+
+    <!-- Device Owner Guide -->
+    <string name="owner_guide_title">Device Owner Provisioning</string>
+    <string name="owner_guide_active_body">PowerLock is already provisioned as Device Owner on this device. Official hardening policies are available in Settings.</string>
+    <string name="owner_guide_body">Android only allows setting a Device Owner via ADB on a freshly reset device with NO Google or personal accounts added yet. Run this official command from a trusted computer:</string>
+    <string name="owner_guide_limit_note">Note: Device Owner unlocks DISALLOW_SAFE_BOOT and DISALLOW_FACTORY_RESET, but Android still does not allow blocking a physical forced reboot.</string>
+</resources>
