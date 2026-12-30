@@ -54,6 +54,9 @@ class SecurityDiagnosticsRunnerTest {
         assertEquals(DiagnosticStatus.WARNING, byId["notifications"]?.status)
         assertEquals(DiagnosticStatus.WARNING, byId["battery_optimization"]?.status)
         assertEquals(DiagnosticStatus.PASS, byId["direct_boot"]?.status)
+        assertEquals(DiagnosticStatus.WARNING, byId["guard_passcode"]?.status)
+        assertEquals(FixAction.SETUP_GUARD_PASSCODE, byId["guard_passcode"]?.fixAction)
+        assertEquals(DiagnosticStatus.UNSUPPORTED, byId["intruder_camera"]?.status)
     }
 
     @Test
@@ -77,9 +80,14 @@ class SecurityDiagnosticsRunnerTest {
             isFactoryResetBlockedByPolicy = true,
             isDirectBootStorageActive = true,
             supportsPerAppLocales = true,
-            supportsStrongBiometricWithCredential = true
+            supportsStrongBiometricWithCredential = true,
+            isCameraPermissionGranted = true,
+            hasFrontCamera = true
         )
-        val settings = SecuritySettings(isProtectionEnabled = true)
+        val settings = SecuritySettings(
+            isProtectionEnabled = true,
+            hasGuardPasscode = true
+        )
 
         val checks = SecurityDiagnosticsRunner.run(snapshot, settings)
         assertTrue(checks.all { it.status == DiagnosticStatus.PASS })

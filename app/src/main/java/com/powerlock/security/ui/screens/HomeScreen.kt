@@ -54,6 +54,7 @@ fun HomeScreen(
     state: PowerLockUiState,
     onEnableProtection: () -> Unit,
     onDisableProtection: () -> Unit,
+    onOpenGuardScreen: () -> Unit,
     onEmergencyLock: () -> Unit,
     onRunDiagnostics: () -> Unit,
     onOpenPermissions: () -> Unit,
@@ -62,6 +63,8 @@ fun HomeScreen(
     val isProtected = state.settings.isProtectionEnabled
     val accentColor = protectionAccentColor(isProtected, state.score.tier)
     val currentTierText = tierLabel(state.score.tier)
+    val riskColor = com.powerlock.security.ui.util.riskLevelColor(state.riskLevel)
+    val riskText = com.powerlock.security.ui.util.riskLevelLabel(state.riskLevel)
     val statusText = if (isProtected) {
         stringResource(R.string.status_protected)
     } else {
@@ -112,6 +115,32 @@ fun HomeScreen(
             }
         }
 
+        // Risk Level & Failed-Attempts Counter Strip
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                StatusPill(
+                    text = stringResource(R.string.risk_badge_format, riskText),
+                    color = riskColor,
+                    modifier = Modifier.weight(1f)
+                )
+                StatusPill(
+                    text = stringResource(
+                        R.string.guard_attempts_badge,
+                        state.settings.consecutiveFailedAttempts
+                    ),
+                    color = if (state.settings.consecutiveFailedAttempts > 0) {
+                        PowerLockColors.AlertRed
+                    } else {
+                        PowerLockColors.ElectricBlue
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
         // Large Circular Protection Status Gauge
         item {
             Column(
@@ -152,6 +181,17 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f)
                 )
             }
+        }
+
+        // Open Active Guard Lock Screen (Intruder Detection AI session)
+        item {
+            CyberPrimaryButton(
+                text = stringResource(R.string.action_open_guard_lock),
+                icon = Icons.Rounded.Lock,
+                onClick = onOpenGuardScreen,
+                accentColor = PowerLockColors.VerifiedMint,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
 
         // Failed Attempts Alert Banner (only shown when > 0)

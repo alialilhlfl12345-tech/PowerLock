@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -52,6 +54,11 @@ fun SettingsScreen(
     onToggleNotifyOnDisable: (Boolean) -> Unit,
     onToggleLockOnFailedAuth: (Boolean) -> Unit,
     onSelectThreshold: (Int) -> Unit,
+    onToggleIntruderDetection: (Boolean) -> Unit,
+    onToggleCaptureOnFailed: (Boolean) -> Unit,
+    onToggleAlarmOnThree: (Boolean) -> Unit,
+    onSetupGuardPasscode: () -> Unit,
+    onResetFailedCounter: () -> Unit,
     onToggleDisallowSafeBoot: (Boolean) -> Unit,
     onToggleDisallowFactoryReset: (Boolean) -> Unit,
     onOpenDeviceOwnerGuide: () -> Unit,
@@ -146,6 +153,84 @@ fun SettingsScreen(
                                     selectedLabelColor = PowerLockColors.ElectricBlue,
                                     labelColor = PowerLockColors.TextSecondary
                                 )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Intruder Detection AI Section
+        item {
+            SectionHeader(
+                title = stringResource(R.string.section_intruder_ai),
+                subtitle = stringResource(R.string.section_intruder_ai_sub)
+            )
+        }
+
+        item {
+            GlassCard(
+                borderColor = PowerLockColors.ElectricBlue.copy(alpha = 0.35f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                SettingToggleRow(
+                    icon = Icons.Rounded.Security,
+                    title = stringResource(R.string.setting_intruder_ai_title),
+                    subtitle = stringResource(R.string.setting_intruder_ai_desc),
+                    checked = state.settings.intruderDetectionEnabled,
+                    onCheckedChange = onToggleIntruderDetection
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                SettingToggleRow(
+                    icon = Icons.Rounded.CameraAlt,
+                    title = stringResource(R.string.setting_capture_photo_title),
+                    subtitle = if (state.snapshot.isCameraPermissionGranted) {
+                        stringResource(R.string.setting_capture_photo_desc)
+                    } else {
+                        stringResource(R.string.setting_capture_photo_desc_no_perm)
+                    },
+                    checked = state.settings.captureOnFailedAttempt,
+                    enabled = state.settings.intruderDetectionEnabled,
+                    onCheckedChange = onToggleCaptureOnFailed
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                SettingToggleRow(
+                    icon = Icons.Rounded.Warning,
+                    title = stringResource(R.string.setting_alarm_three_title),
+                    subtitle = stringResource(R.string.setting_alarm_three_desc),
+                    checked = state.settings.alarmOnThreeAttempts,
+                    enabled = state.settings.intruderDetectionEnabled,
+                    onCheckedChange = onToggleAlarmOnThree
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(
+                        onClick = onSetupGuardPasscode,
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Text(
+                            text = if (state.settings.hasGuardPasscode) {
+                                stringResource(R.string.action_change_guard_passcode)
+                            } else {
+                                stringResource(R.string.action_set_guard_passcode)
+                            },
+                            color = PowerLockColors.ElectricBlue,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                    if (state.settings.consecutiveFailedAttempts > 0) {
+                        TextButton(
+                            onClick = onResetFailedCounter,
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_reset_counter),
+                                color = PowerLockColors.WarningAmber,
+                                style = MaterialTheme.typography.labelMedium
                             )
                         }
                     }

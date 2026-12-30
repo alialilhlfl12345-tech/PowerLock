@@ -7,6 +7,8 @@ import com.powerlock.security.data.SecurityRepository
 import com.powerlock.security.model.AppLanguage
 import com.powerlock.security.security.DeviceOwnerPolicyManager
 import com.powerlock.security.security.DeviceSecurityInspector
+import com.powerlock.security.security.EncryptedPhotoStorage
+import com.powerlock.security.security.IntruderDetectionManager
 import com.powerlock.security.security.NotificationHelper
 
 class PowerLockApp : Application() {
@@ -17,12 +19,18 @@ class PowerLockApp : Application() {
         private set
     lateinit var policyManager: DeviceOwnerPolicyManager
         private set
+    lateinit var encryptedPhotoStorage: EncryptedPhotoStorage
+        private set
+    lateinit var intruderDetectionManager: IntruderDetectionManager
+        private set
 
     override fun onCreate() {
         super.onCreate()
         repository = SecurityRepository(this)
         inspector = DeviceSecurityInspector(this)
         policyManager = DeviceOwnerPolicyManager(this)
+        encryptedPhotoStorage = EncryptedPhotoStorage(this)
+        intruderDetectionManager = IntruderDetectionManager(this, encryptedPhotoStorage)
         NotificationHelper.ensureChannels(this)
         applyLanguage(repository.settings.value.appLanguage)
     }

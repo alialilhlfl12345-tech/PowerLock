@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -40,6 +41,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -66,7 +68,9 @@ import com.powerlock.security.security.PolicyResult
 import com.powerlock.security.ui.components.CyberBackground
 import com.powerlock.security.ui.components.DeviceOwnerGuideDialog
 import com.powerlock.security.ui.components.DiagnosticsDialog
+import com.powerlock.security.ui.components.PasscodeSetupDialog
 import com.powerlock.security.ui.screens.EventsScreen
+import com.powerlock.security.ui.screens.GuardLockScreen
 import com.powerlock.security.ui.screens.HomeScreen
 import com.powerlock.security.ui.screens.PermissionsScreen
 import com.powerlock.security.ui.screens.SettingsScreen
@@ -97,6 +101,11 @@ class MainActivity : AppCompatActivity() {
             viewModel.refresh()
         }
 
+    private val cameraPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            viewModel.refresh()
+        }
+
     private val deviceAdminLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             viewModel.refresh()
@@ -121,10 +130,12 @@ class MainActivity : AppCompatActivity() {
                         )
                     },
                     onRequestNotifications = ::requestNotificationsPermission,
+                    onRequestCamera = ::requestCameraPermission,
                     onActivateDeviceAdmin = ::launchDeviceAdminActivation,
                     onOpenSecuritySettings = ::openSecuritySettings,
                     onOpenBiometricSettings = ::openBiometricEnrollment,
-                    onRequestBatteryExemption = ::requestIgnoreBatteryOptimization
+                    onRequestBatteryExemption = ::requestIgnoreBatteryOptimization,
+                    onAlarmWindowState = ::applyAlarmWindowFlags
                 )
             }
         }
@@ -180,6 +191,22 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun requestCameraPermission() {
+        cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+    }
+
+    private fun applyAlarmWindowFlags(keepVisibleOverLock: Boolean) {
+        if (keepVisibleOverLock) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            setShowWhenLocked(false)
+            setTurnScreenOn(false)
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
     private fun launchDeviceAdminActivation() {
         val intent = viewModel.buildDeviceAdminIntent()
         try {
@@ -231,10 +258,12 @@ private fun PowerLockRoot(
     viewModel: PowerLockViewModel,
     onRequestAuth: (subtitleRes: Int, onVerified: () -> Unit, onMessage: (String) -> Unit) -> Unit,
     onRequestNotifications: () -> Unit,
+    onRequestCamera: () -> Unit,
     onActivateDeviceAdmin: () -> Unit,
     onOpenSecuritySettings: () -> Unit,
     onOpenBiometricSettings: () -> Unit,
-    onRequestBatteryExemption: () -> Unit
+    onRequestBatteryExemption: () -> Unit,
+    onAlarmWindowState: (Boolean) -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
@@ -259,6 +288,11 @@ private fun PowerLockRoot(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // Keep Guard/Alarm visible over lock screen when active
+    LaunchedEffect(state.isAlarmActive, state.isGuardLocked) {
+        onAlarmWindowState(state.isAlarmActive || state.isGuardLocked)
+    }
+
     val accentColor = protectionAccentColor(state.settings.isProtectionEnabled, state.score.tier)
     val msgProtectionEnabled = stringResource(R.string.msg_protection_enabled)
     val msgProtectionEnabledNoService = stringResource(R.string.msg_protection_enabled_service_limited)
@@ -269,6 +303,10 @@ private fun PowerLockRoot(
     val msgAdminRemoved = stringResource(R.string.msg_admin_removed)
     val msgCommandCopied = stringResource(R.string.msg_command_copied)
     val msgPolicyFailed = stringResource(R.string.msg_policy_failed)
+    val msgPasscodeSaved = stringResource(R.string.msg_passcode_saved)
+    val msgCounterReset = stringResource(R.string.msg_counter_reset)
+    val msgPhotoDeleted = stringResource(R.string.msg_photo_deleted)
+    val msgAllPhotosDeleted = stringResource(R.string.msg_all_photos_deleted)
 
     CyberBackground(accentColor = accentColor) {
         Scaffold(
@@ -364,6 +402,13 @@ private fun PowerLockRoot(
                                     ::showMessage
                                 )
                             },
+                            onOpenGuardScreen = {
+                                if (state.settings.hasGuardPasscode) {
+                                    viewModel.openGuardScreen()
+                                } else {
+                                    viewModel.openPasscodeSetupDialog()
+                                }
+                            },
                             onEmergencyLock = {
                                 if (state.snapshot.isDeviceAdminActive) {
                                     val result = viewModel.emergencyLockNow()
@@ -386,6 +431,15 @@ private fun PowerLockRoot(
                     composable(PowerLockTab.EVENTS.route) {
                         EventsScreen(
                             state = state,
+                            loadDecryptedBitmap = { photo -> viewModel.loadDecryptedBitmap(photo) },
+                            onDeletePhoto = { photoId ->
+                                viewModel.deleteIntruderPhoto(photoId)
+                                showMessage(msgPhotoDeleted)
+                            },
+                            onDeleteAllPhotos = {
+                                viewModel.deleteAllIntruderPhotos()
+                                showMessage(msgAllPhotosDeleted)
+                            },
                             onClearLogAuthenticated = {
                                 onRequestAuth(
                                     R.string.auth_reason_clear_log,
@@ -438,6 +492,56 @@ private fun PowerLockRoot(
                                     {
                                         viewModel.setFailedAuthThreshold(threshold)
                                         showMessage(msgSettingsSaved)
+                                    },
+                                    ::showMessage
+                                )
+                            },
+                            onToggleIntruderDetection = { enabled ->
+                                onRequestAuth(
+                                    R.string.auth_reason_change_settings,
+                                    {
+                                        viewModel.setIntruderDetectionEnabled(enabled)
+                                        showMessage(msgSettingsSaved)
+                                    },
+                                    ::showMessage
+                                )
+                            },
+                            onToggleCaptureOnFailed = { enabled ->
+                                onRequestAuth(
+                                    R.string.auth_reason_change_settings,
+                                    {
+                                        if (enabled && !state.snapshot.isCameraPermissionGranted) {
+                                            onRequestCamera()
+                                        }
+                                        viewModel.setCaptureOnFailedAttempt(enabled)
+                                        showMessage(msgSettingsSaved)
+                                    },
+                                    ::showMessage
+                                )
+                            },
+                            onToggleAlarmOnThree = { enabled ->
+                                onRequestAuth(
+                                    R.string.auth_reason_change_settings,
+                                    {
+                                        viewModel.setAlarmOnThreeAttempts(enabled)
+                                        showMessage(msgSettingsSaved)
+                                    },
+                                    ::showMessage
+                                )
+                            },
+                            onSetupGuardPasscode = {
+                                onRequestAuth(
+                                    R.string.auth_reason_change_settings,
+                                    { viewModel.openPasscodeSetupDialog() },
+                                    ::showMessage
+                                )
+                            },
+                            onResetFailedCounter = {
+                                onRequestAuth(
+                                    R.string.auth_reason_change_settings,
+                                    {
+                                        viewModel.resetFailedAttemptsCounter()
+                                        showMessage(msgCounterReset)
                                     },
                                     ::showMessage
                                 )
@@ -496,6 +600,7 @@ private fun PowerLockRoot(
                             },
                             onOpenDeviceOwnerGuide = { viewModel.openDeviceOwnerGuide() },
                             onRequestNotifications = onRequestNotifications,
+                            onRequestCamera = onRequestCamera,
                             onRequestBatteryExemption = onRequestBatteryExemption
                         )
                     }
@@ -520,6 +625,8 @@ private fun PowerLockRoot(
                         FixAction.ACTIVATE_DEVICE_ADMIN -> onActivateDeviceAdmin()
                         FixAction.VIEW_DEVICE_OWNER_GUIDE -> viewModel.openDeviceOwnerGuide()
                         FixAction.ENABLE_NOTIFICATIONS -> onRequestNotifications()
+                        FixAction.ENABLE_CAMERA -> onRequestCamera()
+                        FixAction.SETUP_GUARD_PASSCODE -> viewModel.openPasscodeSetupDialog()
                         FixAction.IGNORE_BATTERY_OPTIMIZATION -> onRequestBatteryExemption()
                         FixAction.TEST_AUTH -> onRequestAuth(
                             R.string.auth_reason_test,
@@ -539,6 +646,35 @@ private fun PowerLockRoot(
                 isAlreadyOwner = state.snapshot.isDeviceOwnerActive,
                 onCopied = { showMessage(msgCommandCopied) },
                 onDismiss = { viewModel.dismissDeviceOwnerGuide() }
+            )
+        }
+
+        if (state.showPasscodeSetupDialog) {
+            PasscodeSetupDialog(
+                onSave = { pin ->
+                    if (viewModel.setGuardPasscode(pin)) {
+                        showMessage(msgPasscodeSaved)
+                    }
+                },
+                onDismiss = { viewModel.dismissPasscodeSetupDialog() }
+            )
+        }
+
+        // Full-Screen Active Guard Protection UI & 5-Second Red Alarm Overlay
+        if (state.isGuardLocked) {
+            GuardLockScreen(
+                state = state,
+                onSubmitPasscode = { pin ->
+                    viewModel.submitGuardPasscode(lifecycleOwner, pin)
+                },
+                onUnlockWithBiometric = {
+                    onRequestAuth(
+                        R.string.auth_reason_unlock_guard,
+                        { viewModel.unlockGuardWithDeviceAuth("DEVICE_AUTH") },
+                        ::showMessage
+                    )
+                },
+                onSetupPasscode = { viewModel.openPasscodeSetupDialog() }
             )
         }
     }

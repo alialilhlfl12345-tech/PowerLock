@@ -272,4 +272,108 @@
     <string name="owner_guide_active_body">تطبيق PowerLock مُعدّ بالفعل كـ Device Owner على هذا الجهاز. يمكنك إدارة السياسات الرسمية من الإعدادات.</string>
     <string name="owner_guide_body">يسمح نظام Android بتعيين Device Owner عبر ADB فقط على جهاز مُعاد ضبطه حديثاً ولا يحتوي على أي حساب Google أو حساب شخصي. نفّذ الأمر الرسمي التالي من حاسوب موثوق:</string>
     <string name="owner_guide_limit_note">ملاحظة: يتيح Device Owner منع الوضع الآمن وضبط المصنع، لكنه لا يستطيع منع إعادة التشغيل القسرية عبر زر الطاقة المادي.</string>
+
+    <!-- v2.0.0 مستوى الخطر -->
+    <string name="risk_low">منخفض</string>
+    <string name="risk_medium">متوسط</string>
+    <string name="risk_high">مرتفع</string>
+    <string name="risk_critical">حرج</string>
+    <string name="risk_badge_format">مستوى الخطر: %1$s</string>
+
+    <!-- v2.0.0 واجهة الحماية وإنذار المحاولات الثلاث -->
+    <string name="action_open_guard_lock">فتح واجهة الحماية (Guard)</string>
+    <string name="guard_screen_title">واجهة حماية PowerLock</string>
+    <string name="guard_screen_subtitle">أدخل رمز الحماية الخاص بالتطبيق لإلغاء قفل هذه الجلسة.</string>
+    <string name="guard_attempts_badge">المحاولات الفاشلة: %1$d</string>
+    <string name="guard_ai_camera_active">كاميرا Intruder AI نشطة (عند الرمز الخاطئ)</string>
+    <string name="guard_ai_camera_inactive">الكاميرا متوقفة / بدون صلاحية (تسجيل فقط)</string>
+    <string name="guard_analyzing_ai">جارٍ تحليل الصورة عبر ML Kit…</string>
+    <string name="guard_no_passcode_hint">لم يتم تعيين رمز واجهة الحماية بعد.</string>
+    <string name="guard_wrong_attempt_msg">رمز خاطئ — تم تسجيل المحاولة رقم %1$d.</string>
+    <string name="guard_unlock_with_device_lock">فتح بقفل الجهاز أو البصمة</string>
+    <string name="action_backspace">مسح</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_set_guard_passcode">تعيين رمز الحماية</string>
+    <string name="action_change_guard_passcode">تغيير رمز الحماية</string>
+    <string name="action_reset_counter">تصفير العدّاد</string>
+    <string name="auth_reason_unlock_guard">أكّد هويتك لفتح واجهة حماية PowerLock</string>
+    <string name="auth_method_guard_passcode">رمز واجهة حماية PowerLock</string>
+
+    <string name="alarm_leave_phone_text">اترك الهاتف!</string>
+    <string name="alarm_countdown_subtitle">%1$d محاولات خاطئة متتالية • يختفي الإنذار خلال %2$d ث</string>
+    <string name="alarm_event_logged_note">تبقى جميع المحاولات محفوظة في السجل الأمني.</string>
+
+    <!-- v2.0.0 نافذة تعيين الرمز -->
+    <string name="passcode_dialog_title">تعيين رمز واجهة الحماية</string>
+    <string name="passcode_dialog_subtitle">يُحفظ محلياً بتجزئة PBKDF2 مملّحة. منفصل تماماً عن رمز قفل Android الأصلي.</string>
+    <string name="passcode_enter_label">الرمز (4 إلى 8 أرقام)</string>
+    <string name="passcode_confirm_label">تأكيد الرمز</string>
+    <string name="passcode_error_format">أدخل من 4 إلى 8 أرقام.</string>
+    <string name="passcode_error_mismatch">الرمزان غير متطابقين.</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+
+    <!-- v2.0.0 إعدادات وتنبيهات Intruder Detection AI -->
+    <string name="section_intruder_ai">Intruder Detection AI</string>
+    <string name="section_intruder_ai_sub">يعمل داخل واجهة الحماية النشطة فقط — لا يلتقط صوراً سراً من شاشة القفل</string>
+    <string name="setting_intruder_ai_title">تفعيل اكتشاف المتسللين بالذكاء الاصطناعي</string>
+    <string name="setting_intruder_ai_desc">اكتشاف المحاولات الخاطئة داخل واجهة حماية PowerLock وتتبع المحاولات المتتالية.</string>
+    <string name="setting_capture_photo_title">التقاط صورة عند المحاولة الخاطئة</string>
+    <string name="setting_capture_photo_desc">يستخدم الكاميرا الأمامية + ML Kit لكشف الوجه محلياً بدون تعرف على الهوية، مع تشفير محلي.</string>
+    <string name="setting_capture_photo_desc_no_perm">يلزم منح صلاحية الكاميرا. بدونها تُسجّل المحاولات فقط دون صور.</string>
+    <string name="setting_alarm_three_title">إنذار بعد 3 محاولات خاطئة</string>
+    <string name="setting_alarm_three_desc">عرض شاشة تحذير حمراء وميضية لمدة 5 ثوانٍ بالضبط.</string>
+    <string name="alert_intruder_attempt_title">محاولة دخول خاطئة لواجهة الحماية</string>
+    <string name="alert_intruder_attempt_message">تم إدخال رمز خاطئ في واجهة حماية PowerLock (المحاولة المتتالية رقم %1$d).</string>
+
+    <!-- v2.0.0 السجل الأمني ومعرض صور الوجوه -->
+    <string name="filter_failed_attempts">المحاولات الخاطئة</string>
+    <string name="filter_face_gallery">صور الوجوه (%1$d)</string>
+    <string name="filter_protection_events">تفعيل/تعطيل الحماية</string>
+    <string name="gallery_subtitle">%1$d صورة مشفّرة ومحفوظة محلياً</string>
+    <string name="gallery_empty_title">لا توجد صور محفوظة حالياً</string>
+    <string name="gallery_empty_subtitle">عند إدخال رمز خاطئ داخل واجهة الحماية النشطة مع منح صلاحية الكاميرا ستظهر الصور المشفرة هنا.</string>
+    <string name="gallery_encrypted_local_note">مشفّرة محلياً عبر AES-256-GCM (AndroidKeyStore) ولا تُرفع إلى الإنترنت أبداً.</string>
+    <string name="gallery_attempt_label">المحاولة رقم %1$d</string>
+    <string name="gallery_face_detected_badge">تم رصد وجه (%1$d)</string>
+    <string name="gallery_no_face_badge">لم يُرصد وجه واضح</string>
+    <string name="action_view_photo">عرض الصورة</string>
+    <string name="action_delete_all_photos">حذف الكل</string>
+    <string name="confirm_delete_photo_title">حذف الصورة؟</string>
+    <string name="confirm_delete_photo_body">سيتم حذف هذه الصورة المشفّرة نهائياً من التخزين المحلي للتطبيق.</string>
+    <string name="confirm_delete_all_title">حذف جميع الصور؟</string>
+    <string name="confirm_delete_all_body">سيتم حذف جميع الصور المشفّرة (%1$d صورة) نهائياً من التخزين المحلي للتطبيق.</string>
+
+    <!-- v2.0.0 رموز الأحداث -->
+    <string name="evt_guard_unlock_success">فتح واجهة الحماية بنجاح</string>
+    <string name="evt_guard_unlock_failed">رمز خاطئ في واجهة الحماية</string>
+    <string name="evt_intruder_photo_captured">التقاط صورة متسلل (تم رصد وجه)</string>
+    <string name="evt_intruder_photo_no_face">التقاط صورة متسلل (بدون وجه واضح)</string>
+    <string name="evt_intruder_capture_skipped">تم تخطي التقاط الصورة</string>
+    <string name="evt_alarm_triggered">تفعيل إنذار المحاولات الثلاث (5 ثوانٍ)</string>
+    <string name="evt_photo_deleted">حذف صورة متسلل</string>
+    <string name="evt_all_photos_deleted">حذف جميع صور المتسللين</string>
+    <string name="evt_passcode_updated">تحديث رمز واجهة الحماية</string>
+    <string name="evt_passcode_removed">إزالة رمز واجهة الحماية</string>
+
+    <!-- v2.0.0 رسائل إضافية -->
+    <string name="msg_passcode_saved">تم حفظ رمز واجهة الحماية بأمان.</string>
+    <string name="msg_counter_reset">تم تصفير عدّاد المحاولات الفاشلة.</string>
+    <string name="msg_photo_deleted">تم حذف الصورة المشفّرة.</string>
+    <string name="msg_all_photos_deleted">تم حذف جميع الصور المشفّرة.</string>
+
+    <!-- v2.0.0 الصلاحيات وقيود POCO X8 Pro -->
+    <string name="perm_camera_title">الكاميرا الأمامية (Intruder AI)</string>
+    <string name="perm_camera_desc">اختيارية: تُستخدم فقط داخل واجهة حماية PowerLock النشطة عند إدخال رمز خاطئ. لا تعمل سراً أبداً.</string>
+    <string name="perm_camera_no_hw">لا توجد كاميرا أمامية في هذا الجهاز.</string>
+    <string name="unsupported_features_title">قيود POCO X8 Pro / HyperOS بدون Root</string>
+    <string name="unsupported_features_body">• حظر إيقاف التشغيل أو إعادة التشغيل من زر الطاقة المادي غير مدعوم على Android / HyperOS العادي بدون Root.\n• لا يسمح النظام باعتراض رمز قفل Android الأصلي أو تشغيل الكاميرا سراً من شاشة القفل.\n• أقوى بديل رسمي متاح: القفل الفوري بـ Device Admin (lockNow)، ووضع Device Owner الاختياري لمنع الوضع الآمن وضبط المصنع، وواجهة حماية PowerLock المزوّدة بـ Intruder Detection AI والمعرض المشفر وإنذار المحاولات الثلاث.</string>
+    <string name="diag_guard_passcode">رمز واجهة الحماية (Guard)</string>
+    <string name="diag_guard_passcode_pass">مُعدّ ومُخزّن بتجزئة PBKDF2-HMAC-SHA256 مملّحة.</string>
+    <string name="diag_guard_passcode_warn">غير مُعدّ بعد. عيّن رمزاً لتفعيل واجهة الحماية وIntruder AI.</string>
+    <string name="diag_intruder_camera">كاميرا Intruder AI</string>
+    <string name="diag_intruder_camera_pass">ممنوحة: يمكن التقاط صورة وتشغيل كشف الوجه ML Kit محلياً داخل واجهة الحماية.</string>
+    <string name="diag_intruder_camera_warn">غير ممنوحة: تُسجّل المحاولات الخاطئة فقط بدون التقاط صور.</string>
+    <string name="diag_intruder_camera_unsupported">لا توجد كاميرا أمامية في هذا الجهاز.</string>
 </resources>

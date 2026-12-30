@@ -272,4 +272,108 @@
     <string name="owner_guide_active_body">PowerLock is already provisioned as Device Owner on this device. Official hardening policies are available in Settings.</string>
     <string name="owner_guide_body">Android only allows setting a Device Owner via ADB on a freshly reset device with NO Google or personal accounts added yet. Run this official command from a trusted computer:</string>
     <string name="owner_guide_limit_note">Note: Device Owner unlocks DISALLOW_SAFE_BOOT and DISALLOW_FACTORY_RESET, but Android still does not allow blocking a physical forced reboot.</string>
+
+    <!-- v2.0.0 Risk Level -->
+    <string name="risk_low">LOW</string>
+    <string name="risk_medium">MEDIUM</string>
+    <string name="risk_high">HIGH</string>
+    <string name="risk_critical">CRITICAL</string>
+    <string name="risk_badge_format">Risk: %1$s</string>
+
+    <!-- v2.0.0 Guard Lock & 3-Attempt Alarm -->
+    <string name="action_open_guard_lock">Open Guard Protection UI</string>
+    <string name="guard_screen_title">PowerLock Guard</string>
+    <string name="guard_screen_subtitle">Enter your PowerLock in-app passcode to unlock this session.</string>
+    <string name="guard_attempts_badge">Failed attempts: %1$d</string>
+    <string name="guard_ai_camera_active">Intruder AI Camera Active (on wrong PIN)</string>
+    <string name="guard_ai_camera_inactive">Camera Off / Permission Missing (log-only)</string>
+    <string name="guard_analyzing_ai">Analyzing front camera with ML Kit…</string>
+    <string name="guard_no_passcode_hint">No in-app Guard passcode configured yet.</string>
+    <string name="guard_wrong_attempt_msg">Wrong passcode — attempt #%1$d logged.</string>
+    <string name="guard_unlock_with_device_lock">Unlock with Device Lock / Biometric</string>
+    <string name="action_backspace">Backspace</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_set_guard_passcode">Set Guard Passcode</string>
+    <string name="action_change_guard_passcode">Change Guard Passcode</string>
+    <string name="action_reset_counter">Reset Counter</string>
+    <string name="auth_reason_unlock_guard">Authenticate to unlock PowerLock Guard</string>
+    <string name="auth_method_guard_passcode">PowerLock Guard Passcode</string>
+
+    <string name="alarm_leave_phone_text">LEAVE THE PHONE!</string>
+    <string name="alarm_countdown_subtitle">%1$d consecutive wrong attempts • Alert clears in %2$ds</string>
+    <string name="alarm_event_logged_note">All attempts remain recorded in Security Logs.</string>
+
+    <!-- v2.0.0 Passcode Setup Dialog -->
+    <string name="passcode_dialog_title">Set In-App Guard Passcode</string>
+    <string name="passcode_dialog_subtitle">Stored locally as a salted PBKDF2 hash. Completely separate from your Android lockscreen PIN.</string>
+    <string name="passcode_enter_label">Passcode (4–8 digits)</string>
+    <string name="passcode_confirm_label">Confirm passcode</string>
+    <string name="passcode_error_format">Enter 4 to 8 digits.</string>
+    <string name="passcode_error_mismatch">Passcodes do not match.</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- v2.0.0 Intruder Detection AI Settings & Alerts -->
+    <string name="section_intruder_ai">Intruder Detection AI</string>
+    <string name="section_intruder_ai_sub">Active Guard UI only — never captures secretly from Android lockscreen</string>
+    <string name="setting_intruder_ai_title">Enable Intruder Detection AI</string>
+    <string name="setting_intruder_ai_desc">Detect wrong passcodes inside PowerLock Guard and track consecutive attempts.</string>
+    <string name="setting_capture_photo_title">Capture photo on wrong attempt</string>
+    <string name="setting_capture_photo_desc">Uses front camera + offline ML Kit Face Detection (no recognition) and saves encrypted locally.</string>
+    <string name="setting_capture_photo_desc_no_perm">Camera permission required. Without it, only attempts are logged.</string>
+    <string name="setting_alarm_three_title">Alarm after 3 wrong attempts</string>
+    <string name="setting_alarm_three_desc">Shows a flashing red full-screen warning for exactly 5 seconds.</string>
+    <string name="alert_intruder_attempt_title">Unauthorized Guard Attempt</string>
+    <string name="alert_intruder_attempt_message">Wrong passcode entered in PowerLock Guard (consecutive attempt #%1$d).</string>
+
+    <!-- v2.0.0 Security Logs & Face Gallery -->
+    <string name="filter_failed_attempts">Failed Attempts</string>
+    <string name="filter_face_gallery">Faces (%1$d)</string>
+    <string name="filter_protection_events">Protection</string>
+    <string name="gallery_subtitle">%1$d encrypted local captures</string>
+    <string name="gallery_empty_title">No intruder captures stored</string>
+    <string name="gallery_empty_subtitle">When a wrong passcode occurs in the active Guard UI with camera permission granted, encrypted captures appear here.</string>
+    <string name="gallery_encrypted_local_note">Encrypted locally with AES-256-GCM (AndroidKeyStore). Never uploaded anywhere.</string>
+    <string name="gallery_attempt_label">Attempt #%1$d</string>
+    <string name="gallery_face_detected_badge">Face detected (%1$d)</string>
+    <string name="gallery_no_face_badge">No clear face detected</string>
+    <string name="action_view_photo">View photo</string>
+    <string name="action_delete_all_photos">Delete All</string>
+    <string name="confirm_delete_photo_title">Delete Photo?</string>
+    <string name="confirm_delete_photo_body">This permanently removes the encrypted image from local device storage.</string>
+    <string name="confirm_delete_all_title">Delete All Photos?</string>
+    <string name="confirm_delete_all_body">This permanently deletes all %1$d encrypted intruder photos from local device storage.</string>
+
+    <!-- v2.0.0 Event Codes -->
+    <string name="evt_guard_unlock_success">Guard UI Unlocked</string>
+    <string name="evt_guard_unlock_failed">Wrong Guard Passcode</string>
+    <string name="evt_intruder_photo_captured">Intruder Photo Captured (Face Detected)</string>
+    <string name="evt_intruder_photo_no_face">Intruder Photo Captured (No Face)</string>
+    <string name="evt_intruder_capture_skipped">Photo Capture Skipped</string>
+    <string name="evt_alarm_triggered">3-Attempt Alarm Triggered (5s)</string>
+    <string name="evt_photo_deleted">Intruder Photo Deleted</string>
+    <string name="evt_all_photos_deleted">All Intruder Photos Deleted</string>
+    <string name="evt_passcode_updated">Guard Passcode Updated</string>
+    <string name="evt_passcode_removed">Guard Passcode Removed</string>
+
+    <!-- v2.0.0 Messages -->
+    <string name="msg_passcode_saved">Guard passcode saved securely.</string>
+    <string name="msg_counter_reset">Failed-attempt counter reset.</string>
+    <string name="msg_photo_deleted">Encrypted photo deleted.</string>
+    <string name="msg_all_photos_deleted">All encrypted photos deleted.</string>
+
+    <!-- v2.0.0 Permissions, Diagnostics & POCO X8 Pro Limits -->
+    <string name="perm_camera_title">Front Camera (Intruder AI)</string>
+    <string name="perm_camera_desc">Optional: used only inside PowerLock\'s active Guard UI when a wrong passcode is entered. Never runs secretly.</string>
+    <string name="perm_camera_no_hw">No front camera detected on this device.</string>
+    <string name="unsupported_features_title">POCO X8 Pro / HyperOS &amp; Non-Root Limits</string>
+    <string name="unsupported_features_body">• Blocking physical power-button shutdown/reboot is NOT supported on standard non-rooted Android / HyperOS.\n• Intercepting Android\'s native lockscreen PIN or running the camera secretly from the lockscreen is NOT allowed by Android.\n• Best official protection: Device Admin lockNow(), optional Device Owner (DISALLOW_SAFE_BOOT / DISALLOW_FACTORY_RESET), PowerLock Guard UI with Intruder Detection AI, encrypted local gallery, and 3-attempt alarm.</string>
+    <string name="diag_guard_passcode">In-App Guard Passcode</string>
+    <string name="diag_guard_passcode_pass">Configured using salted PBKDF2-HMAC-SHA256 hash.</string>
+    <string name="diag_guard_passcode_warn">Not set yet. Configure one to use PowerLock Guard UI and Intruder AI.</string>
+    <string name="diag_intruder_camera">Intruder AI Camera</string>
+    <string name="diag_intruder_camera_pass">Granted: active Guard UI can capture and run offline ML Kit face detection.</string>
+    <string name="diag_intruder_camera_warn">Not granted: wrong attempts are logged without photos.</string>
+    <string name="diag_intruder_camera_unsupported">No front camera detected on this device.</string>
 </resources>

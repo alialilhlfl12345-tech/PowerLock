@@ -125,6 +125,32 @@ object SecurityDiagnosticsRunner {
                 titleResKey = "diag_direct_boot",
                 status = if (snapshot.isDirectBootStorageActive) DiagnosticStatus.PASS else DiagnosticStatus.WARNING,
                 detailResKey = if (snapshot.isDirectBootStorageActive) "diag_direct_boot_pass" else "diag_direct_boot_warn"
+            ),
+            DiagnosticCheck(
+                id = "guard_passcode",
+                titleResKey = "diag_guard_passcode",
+                status = if (settings.hasGuardPasscode) DiagnosticStatus.PASS else DiagnosticStatus.WARNING,
+                detailResKey = if (settings.hasGuardPasscode) "diag_guard_passcode_pass" else "diag_guard_passcode_warn",
+                fixAction = if (settings.hasGuardPasscode) FixAction.NONE else FixAction.SETUP_GUARD_PASSCODE
+            ),
+            DiagnosticCheck(
+                id = "intruder_camera",
+                titleResKey = "diag_intruder_camera",
+                status = when {
+                    !snapshot.hasFrontCamera -> DiagnosticStatus.UNSUPPORTED
+                    snapshot.isCameraPermissionGranted -> DiagnosticStatus.PASS
+                    else -> DiagnosticStatus.WARNING
+                },
+                detailResKey = when {
+                    !snapshot.hasFrontCamera -> "diag_intruder_camera_unsupported"
+                    snapshot.isCameraPermissionGranted -> "diag_intruder_camera_pass"
+                    else -> "diag_intruder_camera_warn"
+                },
+                fixAction = if (snapshot.hasFrontCamera && !snapshot.isCameraPermissionGranted) {
+                    FixAction.ENABLE_CAMERA
+                } else {
+                    FixAction.NONE
+                }
             )
         )
     }

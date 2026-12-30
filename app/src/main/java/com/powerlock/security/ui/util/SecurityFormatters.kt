@@ -8,6 +8,7 @@ import com.powerlock.security.data.SecurityRepository
 import com.powerlock.security.model.BiometricStatus
 import com.powerlock.security.model.EventSeverity
 import com.powerlock.security.model.ProtectionTier
+import com.powerlock.security.model.RiskLevel
 import com.powerlock.security.security.AuthManager
 import com.powerlock.security.ui.theme.PowerLockColors
 import java.text.DateFormat
@@ -21,6 +22,25 @@ fun protectionAccentColor(isEnabled: Boolean, tier: ProtectionTier): Color {
         ProtectionTier.MEDIUM -> PowerLockColors.ElectricBlue
         ProtectionTier.LOW -> PowerLockColors.WarningAmber
         ProtectionTier.CRITICAL -> PowerLockColors.AlertRed
+    }
+}
+
+fun riskLevelColor(riskLevel: RiskLevel): Color {
+    return when (riskLevel) {
+        RiskLevel.LOW -> PowerLockColors.VerifiedMint
+        RiskLevel.MEDIUM -> PowerLockColors.ElectricBlue
+        RiskLevel.HIGH -> PowerLockColors.WarningAmber
+        RiskLevel.CRITICAL -> PowerLockColors.AlertRed
+    }
+}
+
+@Composable
+fun riskLevelLabel(riskLevel: RiskLevel): String {
+    return when (riskLevel) {
+        RiskLevel.LOW -> stringResource(R.string.risk_low)
+        RiskLevel.MEDIUM -> stringResource(R.string.risk_medium)
+        RiskLevel.HIGH -> stringResource(R.string.risk_high)
+        RiskLevel.CRITICAL -> stringResource(R.string.risk_critical)
     }
 }
 
@@ -53,6 +73,7 @@ fun authMethodLabel(method: String): String {
         AuthManager.METHOD_BIOMETRIC -> stringResource(R.string.auth_method_biometric)
         AuthManager.METHOD_DEVICE_CREDENTIAL -> stringResource(R.string.auth_method_credential)
         AuthManager.METHOD_VERIFIED -> stringResource(R.string.auth_method_verified)
+        "GUARD_PASSCODE" -> stringResource(R.string.auth_method_guard_passcode)
         else -> stringResource(R.string.status_never)
     }
 }
@@ -82,6 +103,16 @@ fun eventCodeTitle(code: String): String {
         SecurityRepository.EventCodes.AUTH_FAILED -> stringResource(R.string.evt_auth_failed)
         SecurityRepository.EventCodes.AUTH_CANCELLED -> stringResource(R.string.evt_auth_cancelled)
         SecurityRepository.EventCodes.AUTH_LOCKOUT -> stringResource(R.string.evt_auth_lockout)
+        SecurityRepository.EventCodes.GUARD_UNLOCK_SUCCESS -> stringResource(R.string.evt_guard_unlock_success)
+        SecurityRepository.EventCodes.GUARD_UNLOCK_FAILED -> stringResource(R.string.evt_guard_unlock_failed)
+        SecurityRepository.EventCodes.INTRUDER_PHOTO_CAPTURED -> stringResource(R.string.evt_intruder_photo_captured)
+        SecurityRepository.EventCodes.INTRUDER_PHOTO_NO_FACE -> stringResource(R.string.evt_intruder_photo_no_face)
+        SecurityRepository.EventCodes.INTRUDER_CAPTURE_SKIPPED -> stringResource(R.string.evt_intruder_capture_skipped)
+        SecurityRepository.EventCodes.ALARM_TRIGGERED -> stringResource(R.string.evt_alarm_triggered)
+        SecurityRepository.EventCodes.PHOTO_DELETED -> stringResource(R.string.evt_photo_deleted)
+        SecurityRepository.EventCodes.ALL_PHOTOS_DELETED -> stringResource(R.string.evt_all_photos_deleted)
+        SecurityRepository.EventCodes.PASSCODE_UPDATED -> stringResource(R.string.evt_passcode_updated)
+        SecurityRepository.EventCodes.PASSCODE_REMOVED -> stringResource(R.string.evt_passcode_removed)
         SecurityRepository.EventCodes.EMERGENCY_LOCK -> stringResource(R.string.evt_emergency_lock)
         SecurityRepository.EventCodes.FAILED_AUTH_AUTO_LOCK -> stringResource(R.string.evt_failed_auth_auto_lock)
         SecurityRepository.EventCodes.SYSTEM_LOGIN_FAILED -> stringResource(R.string.evt_system_login_failed)
@@ -137,6 +168,13 @@ fun diagString(key: String): String {
         "diag_direct_boot" -> stringResource(R.string.diag_direct_boot)
         "diag_direct_boot_pass" -> stringResource(R.string.diag_direct_boot_pass)
         "diag_direct_boot_warn" -> stringResource(R.string.diag_direct_boot_warn)
+        "diag_guard_passcode" -> stringResource(R.string.diag_guard_passcode)
+        "diag_guard_passcode_pass" -> stringResource(R.string.diag_guard_passcode_pass)
+        "diag_guard_passcode_warn" -> stringResource(R.string.diag_guard_passcode_warn)
+        "diag_intruder_camera" -> stringResource(R.string.diag_intruder_camera)
+        "diag_intruder_camera_pass" -> stringResource(R.string.diag_intruder_camera_pass)
+        "diag_intruder_camera_warn" -> stringResource(R.string.diag_intruder_camera_warn)
+        "diag_intruder_camera_unsupported" -> stringResource(R.string.diag_intruder_camera_unsupported)
         else -> key
     }
 }

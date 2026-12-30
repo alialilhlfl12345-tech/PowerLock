@@ -54,6 +54,13 @@ enum class DiagnosticStatus {
     UNSUPPORTED
 }
 
+enum class RiskLevel {
+    LOW,
+    MEDIUM,
+    HIGH,
+    CRITICAL
+}
+
 enum class FixAction {
     NONE,
     ENABLE_PROTECTION,
@@ -63,8 +70,31 @@ enum class FixAction {
     VIEW_DEVICE_OWNER_GUIDE,
     ENABLE_NOTIFICATIONS,
     IGNORE_BATTERY_OPTIMIZATION,
+    ENABLE_CAMERA,
+    SETUP_GUARD_PASSCODE,
     TEST_AUTH
 }
+
+data class NormalizedFaceBox(
+    val left: Float,
+    val top: Float,
+    val right: Float,
+    val bottom: Float
+)
+
+data class IntruderPhoto(
+    val id: String,
+    val timestamp: Long,
+    val fileName: String,
+    val eventId: String,
+    val failedAttemptNumber: Int,
+    val faceDetected: Boolean,
+    val faceCount: Int,
+    val faceBox: NormalizedFaceBox? = null,
+    val imageWidth: Int = 0,
+    val imageHeight: Int = 0,
+    val encrypted: Boolean = true
+)
 
 data class SecuritySettings(
     val isProtectionEnabled: Boolean = false,
@@ -77,7 +107,11 @@ data class SecuritySettings(
     val appLanguage: AppLanguage = AppLanguage.SYSTEM,
     val lastVerificationTimestamp: Long = 0L,
     val lastVerificationMethod: String = "",
-    val consecutiveFailedAttempts: Int = 0
+    val consecutiveFailedAttempts: Int = 0,
+    val intruderDetectionEnabled: Boolean = true,
+    val captureOnFailedAttempt: Boolean = true,
+    val alarmOnThreeAttempts: Boolean = true,
+    val hasGuardPasscode: Boolean = false
 )
 
 data class SecurityEvent(
@@ -86,7 +120,8 @@ data class SecurityEvent(
     val category: EventCategory,
     val severity: EventSeverity,
     val code: String,
-    val detail: String = ""
+    val detail: String = "",
+    val linkedPhotoId: String = ""
 )
 
 data class DeviceSecuritySnapshot(
@@ -108,7 +143,9 @@ data class DeviceSecuritySnapshot(
     val isFactoryResetBlockedByPolicy: Boolean,
     val isDirectBootStorageActive: Boolean,
     val supportsPerAppLocales: Boolean,
-    val supportsStrongBiometricWithCredential: Boolean
+    val supportsStrongBiometricWithCredential: Boolean,
+    val isCameraPermissionGranted: Boolean = false,
+    val hasFrontCamera: Boolean = false
 ) {
     val canAuthenticate: Boolean
         get() = isDeviceSecure ||

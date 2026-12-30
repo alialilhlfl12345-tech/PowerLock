@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.BatterySaver
+import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.GppMaybe
 import androidx.compose.material.icons.rounded.Lock
@@ -52,6 +53,7 @@ fun PermissionsScreen(
     onDeactivateDeviceAdmin: () -> Unit,
     onOpenDeviceOwnerGuide: () -> Unit,
     onRequestNotifications: () -> Unit,
+    onRequestCamera: () -> Unit,
     onRequestBatteryExemption: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -194,6 +196,30 @@ fun PermissionsScreen(
 
         item {
             PermissionRowCard(
+                icon = Icons.Rounded.CameraAlt,
+                title = stringResource(R.string.perm_camera_title),
+                description = if (snap.hasFrontCamera) {
+                    stringResource(R.string.perm_camera_desc)
+                } else {
+                    stringResource(R.string.perm_camera_no_hw)
+                },
+                granted = snap.isCameraPermissionGranted,
+                statusText = when {
+                    !snap.hasFrontCamera -> stringResource(R.string.status_optional)
+                    snap.isCameraPermissionGranted -> stringResource(R.string.status_granted)
+                    else -> stringResource(R.string.status_missing)
+                },
+                actionText = if (snap.hasFrontCamera && !snap.isCameraPermissionGranted) {
+                    stringResource(R.string.action_grant)
+                } else {
+                    null
+                },
+                onAction = onRequestCamera
+            )
+        }
+
+        item {
+            PermissionRowCard(
                 icon = Icons.Rounded.BatterySaver,
                 title = stringResource(R.string.perm_battery_title),
                 description = stringResource(R.string.perm_battery_desc),
@@ -214,6 +240,26 @@ fun PermissionsScreen(
                 actionText = null,
                 onAction = {}
             )
+        }
+
+        // Unsupported Features & POCO X8 Pro / HyperOS Note
+        item {
+            GlassCard(
+                borderColor = PowerLockColors.WarningAmber.copy(alpha = 0.45f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(R.string.unsupported_features_title),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = PowerLockColors.WarningAmber
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.unsupported_features_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = PowerLockColors.TextSecondary
+                )
+            }
         }
 
         // Device & OS Capabilities Matrix

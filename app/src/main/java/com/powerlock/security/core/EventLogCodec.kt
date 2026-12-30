@@ -24,6 +24,7 @@ object EventLogCodec {
                 .put("severity", event.severity.name)
                 .put("code", event.code)
                 .put("detail", event.detail)
+                .put("linkedPhotoId", event.linkedPhotoId)
             array.put(obj)
         }
         return array.toString()
@@ -52,7 +53,8 @@ object EventLogCodec {
                             category = category,
                             severity = severity,
                             code = obj.optString("code", "UNKNOWN"),
-                            detail = obj.optString("detail", "")
+                            detail = obj.optString("detail", ""),
+                            linkedPhotoId = obj.optString("linkedPhotoId", "")
                         )
                     )
                 }

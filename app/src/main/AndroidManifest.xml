@@ -18,6 +18,16 @@
     <!-- Optional user-consented exemption from Doze killing the foreground monitor -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- Optional front camera permission for Intruder Detection AI (active guard UI only) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <!-- Local haptic alert feedback on 3-attempt intruder alarm -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Explicitly no INTERNET permission: all photos and logs stay 100% local and encrypted -->
+
     <application
         android:name=".PowerLockApp"
         android:allowBackup="false"

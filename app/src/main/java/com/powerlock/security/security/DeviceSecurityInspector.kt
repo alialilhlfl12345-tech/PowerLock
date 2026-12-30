@@ -76,6 +76,13 @@ class DeviceSecurityInspector(private val context: Context) {
         val factoryResetBlocked =
             userRestrictions?.getBoolean(UserManager.DISALLOW_FACTORY_RESET, false) == true
 
+        val cameraPermissionGranted = ContextCompat.checkSelfPermission(
+            appContext,
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+        val hasFrontCamera = appContext.packageManager
+            .hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)
+
         return DeviceSecuritySnapshot(
             androidRelease = Build.VERSION.RELEASE ?: "Unknown",
             sdkInt = Build.VERSION.SDK_INT,
@@ -95,7 +102,9 @@ class DeviceSecurityInspector(private val context: Context) {
             isFactoryResetBlockedByPolicy = factoryResetBlocked,
             isDirectBootStorageActive = isDirectBootStorageActive,
             supportsPerAppLocales = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
-            supportsStrongBiometricWithCredential = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+            supportsStrongBiometricWithCredential = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R,
+            isCameraPermissionGranted = cameraPermissionGranted,
+            hasFrontCamera = hasFrontCamera
         )
     }
 
